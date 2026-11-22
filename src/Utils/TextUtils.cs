@@ -1,6 +1,7 @@
 static class TextUtils
 {
 	// TODO: Make private
+	// TODO: idk if I even need this
 	public static int[] SplitNumberIntoPlaceValues(int number)
 	{
 		// Get rid of negative stuff
@@ -43,18 +44,36 @@ static class TextUtils
 		return word;
 	}
 
-	// TODO: Make it so there's a chance some of the numerals are 'malformed' (IIII instead of IV)
+	// TODO: Don't have this in here
+	private static readonly Dictionary<int, char> numerals = new Dictionary<int, char>
+	{
+		{ 1, 'I' },
+		{ 5, 'V' },
+		{ 10, 'X' },
+		{ 50, 'L' },
+		{ 100, 'C' },
+		{ 500, 'D' },
+		{ 1000, 'M' }
+	};
+
+	// TODO: Add a j on the end sometimes ((replaces final I (to stop tampering))
 	public static string NumberToRomanNumerals(int number)
 	{
 		// If we have roman numerals turned off then don't do anything
 		if (Settings.DisableRomanNumerals) return number.ToString();
-
 		string romanNumerals = "";
 
-		int[] placeValues = SplitNumberIntoPlaceValues(number);
-		for (int i = 0; i < placeValues.Length; i++)
+		// No such thing as negative roman numerals
+		// TODO: Handle zero
+		number = Math.Abs(number);
+
+		int caret = number;
+		while (caret > 0)
 		{
-			
+			// Get the closest numeral to us
+			int numeral = GetClosestRomanNumeral(caret);
+			caret -= numeral;
+			romanNumerals += numerals[numeral];
 		}
 
 		return romanNumerals;
@@ -63,23 +82,10 @@ static class TextUtils
 	// TODO: Don't have this in a separate method
 	private static int GetClosestRomanNumeral(int number)
 	{
-		Dictionary<int, char> numerals = new Dictionary<int, char>
-		{
-			{ 1, 'I' },
-			{ 5, 'V' },
-			{ 10, 'X' },
-			{ 50, 'L' },
-			{ 100, 'C' },
-			{ 500, 'D' },
-			{ 1000, 'M' }
-		};
-
-		// TODO: Just do a fat if statement or even a switch statement perchance
 		int closestNumeral = -1;
-		for (int i = 1; i < numerals.Count; i++)
+		foreach (int numeral in numerals.Keys)
 		{
-			// Check for if the number is 'in-between' the current numeral
-			if (numerals[i - 1] >= number && numerals[i] <= number) closestNumeral = numerals[i - 1];
+			if (numeral <= number && numeral > closestNumeral) closestNumeral = numeral;
 		}
 
 		return closestNumeral;
