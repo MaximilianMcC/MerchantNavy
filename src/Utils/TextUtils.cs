@@ -44,20 +44,27 @@ static class TextUtils
 		return word;
 	}
 
-	// TODO: Don't have this in here
-	private static readonly Dictionary<int, char> numerals = new Dictionary<int, char>
+	static readonly Dictionary<int, string> numerals = new Dictionary<int, string>
 	{
-		{ 1, 'I' },
-		{ 5, 'V' },
-		{ 10, 'X' },
-		{ 50, 'L' },
-		{ 100, 'C' },
-		{ 500, 'D' },
-		{ 1000, 'M' }
+		// Plussing
+		{ 1, "I" },
+		{ 5, "V" },
+		{ 10, "X" },
+		{ 50, "L" },
+		{ 100, "C" },
+		{ 500, "D" },
+		{ 1000, "M" },
+
+		// Minusing
+		{ 4, "IV" },
+		{ 9, "IX" },
+		{ 40, "XL" },
+		{ 90, "XC" },
+		{ 400, "CD" },
+		{ 900, "CM" },
 	};
 
-	// TODO: Add a j on the end sometimes ((replaces final I (to stop tampering))
-	public static string NumberToRomanNumerals(int number)
+	public static string NumberToRomanNumerals(int number, bool styleEnd = true)
 	{
 		// If we have roman numerals turned off then don't do anything
 		if (Settings.DisableRomanNumerals) return number.ToString();
@@ -71,23 +78,20 @@ static class TextUtils
 		while (caret > 0)
 		{
 			// Get the closest numeral to us
-			int numeral = GetClosestRomanNumeral(caret);
-			caret -= numeral;
-			romanNumerals += numerals[numeral];
+			int closestNumeral = -1;
+			foreach (int numeral in numerals.Keys)
+			{
+				if (numeral <= caret && numeral > closestNumeral) closestNumeral = numeral;
+			}
+
+			// plus it to our final thingy
+			romanNumerals += numerals[closestNumeral];	
+
+			// Move onto the next 'numeral'
+			caret -= closestNumeral;
 		}
 
+		if (styleEnd && romanNumerals.EndsWith(numerals[1])) return romanNumerals[..1] + 'j';
 		return romanNumerals;
-	}
-
-	// TODO: Don't have this in a separate method
-	private static int GetClosestRomanNumeral(int number)
-	{
-		int closestNumeral = -1;
-		foreach (int numeral in numerals.Keys)
-		{
-			if (numeral <= number && numeral > closestNumeral) closestNumeral = numeral;
-		}
-
-		return closestNumeral;
 	}
 }
