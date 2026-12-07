@@ -14,6 +14,16 @@ class Test : Component
 		// Console.WriteLine(localization["Test"]);
 
 		// TODO: Test dynamic things
+
+		// Terminal.RunCommand("window");
+
+		// for (int i = 101 - 1; i >= 0 ; i--)
+		// {
+		// 	Console.WriteLine(TextUtils.NumberToWords(i));
+		// }
+
+		RotaryDial.GenerateDialTextureTemplate("HI TEST 123");
+		Assets.Textures.DownloadAsFile("HI TEST 123", "./assets/cached/dial.png");
 	}
 
 	public override void Update()
