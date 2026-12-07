@@ -3,11 +3,11 @@ using Raylib_cs;
 
 class Envelope : Component
 {	
-	private Draggable dragStatus;
+	private PickUpable dragStatus;
 
 	public override void Start()
 	{
-		dragStatus = GetComponent<Draggable>();
+		dragStatus = GetComponent<PickUpable>();
 	}
 
 	public override void Update()
@@ -23,7 +23,7 @@ class Envelope : Component
 
 		// Spawn a letter
 		GameObject paper = new GameObject("paper")
-			.AddComponent(new Draggable(), out Draggable paperDragging)
+			.AddComponent(new PickUpable(), out PickUpable paperDragging)
 			.AddComponent(new TextureRenderer("paper1"))
 			.AddComponent(new Hitbox())
 			.AddComponent(new Paper());
