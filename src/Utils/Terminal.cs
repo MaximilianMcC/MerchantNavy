@@ -123,7 +123,15 @@ static class Terminal
 
 		if (CommandRan("assets")) Assets.PrintAllLoadedAssets();
 
-		if (CommandRan("pv", out args)) Console.WriteLine(String.Join(", ", TextUtils.SplitNumberIntoPlaceValues(int.Parse(args[0]))));
 		if (CommandRan("r", out args)) Console.WriteLine(TextUtils.NumberToRomanNumerals(int.Parse(args[0])));
+
+		if (CommandRan("window"))
+		{
+			if (Raylib.IsWindowHidden()) Raylib.ClearWindowState(ConfigFlags.HiddenWindow);
+			else Raylib.SetWindowState(ConfigFlags.HiddenWindow);
+			Console.WriteLine("Window is now " + (Raylib.IsWindowHidden() ? "hidden" : "visible") + ". Use \"window\" to toggle.");
+		}
+
+		if (CommandRan("hitbox")) Hitbox.ShouldDrawDebug = !Hitbox.ShouldDrawDebug;
 	}
 }
