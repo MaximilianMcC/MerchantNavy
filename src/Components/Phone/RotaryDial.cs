@@ -16,7 +16,7 @@ class RotaryDial : Component
 
 	// public float RotationSensitivity = 0.5f;
 	public float RotationSensitivity = 1f;
-	private float automaticRotationSpeed = 180f;
+	private float automaticRotationSpeed = 200f;
 
 	private float lastMouseDegrees;
 
@@ -104,6 +104,98 @@ class RotaryDial : Component
 		return -1f;
 	}
 
+	public static void GenerateDialTextureTemplate(string textureKeyName, int size = 512)
+	{
+		// Make the render texture to draw to
+		RenderTexture2D renderTexture = Assets.RenderTextures.Create(textureKeyName, size);
+
+		float radius = size / 2f;
+		Vector2 center = new Vector2(size / 2f);
+
+		// TODO: Make a RotarySettings struct with this info
+		bool nzStyle = true;
+		float degreesPerNumber = 24f;
+		// float numberSize = radius * 0.10f; //? 10%
+		float numberSize = 35f;
+		float bottomNumbersPadding = 10f;
+		bool showNumbers = true;
+
+		Raylib.BeginTextureMode(renderTexture);
+		Raylib.ClearBackground(Color.Blank);
+		{
+			// Back face thingy
+			Graphics.DrawCircle(center, radius, Color.White);
+
+			// Loop over every number
+			for (int i = 0; i <= 9; i++)
+			{
+				float degrees = i * -degreesPerNumber;
+				float radians = degrees * Raylib.DEG2RAD;
+
+				Vector2 direction = new Vector2(
+					MathF.Sin(radians),
+					MathF.Cos(radians)
+				);
+
+				// Draw a little tick from the centre as to where it should be
+				Raylib.DrawLineV(
+					center,
+					center + direction * radius,
+					Color.Black
+				);
+
+				// Draw circles showing what will be visible when the spiny thing is over them
+				{
+					// Background to get rid of the line thing
+					Graphics.DrawCircle(
+						center + direction * (radius - numberSize - bottomNumbersPadding),
+						numberSize,
+						Color.White
+					);	
+
+					// Outline
+					Graphics.DrawCircleOutline(
+						center + direction * (radius - numberSize - bottomNumbersPadding),
+						numberSize,
+						Color.Black
+					);	
+				}
+
+				// Draw numbers
+				if (showNumbers)
+				{
+					int number = 0;
+					if (nzStyle)
+					{
+						// zero to nine
+						number = i;
+					}
+					else
+					{
+						// zero then nine to one
+						if (i != 0) number = 10 - i;
+					}
+
+					Graphics.DrawText(number.ToString(),
+						center + direction * (radius - numberSize - bottomNumbersPadding) - numberSize * new Vector2(0.2f, 0.5f),
+						numberSize,
+						Color.Black
+					);
+				}
+				else
+				{
+					// Little centred circle instead
+					Graphics.DrawCircle(
+						center + direction * (radius - numberSize - bottomNumbersPadding),
+						5f,
+						Color.Black
+					);
+				}
+			}
+		}
+		Raylib.EndTextureMode();
+	}
+
 	public override void Draw()
 	{
 		// Graphics.DrawTexture(Assets.Textures["circle2"], Hitbox.CenterPosition + Hitbox.Size / 2f, Hitbox.Size, Rotation);
@@ -112,7 +204,6 @@ class RotaryDial : Component
 		Graphics.DrawTexture(Assets.Textures["circle2"], Hitbox.CenterPosition + Hitbox.Size / 2f, Hitbox.Size, Rotation);
 		// Graphics.DrawTexture(Assets.Textures["circle-top"], Hitbox.CenterPosition - Hitbox.Size / 2f, Hitbox.Size);
 		Graphics.DrawTexture(Assets.Textures["circle-top-top"], Hitbox.CenterPosition - Hitbox.Size / 2f, Hitbox.Size);
-
 	}
 
 	public override void DrawDebug()

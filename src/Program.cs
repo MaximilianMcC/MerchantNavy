@@ -14,8 +14,9 @@ class Program
 		DebugManager.LoadDebugState();
 		LocalizationManager.LoadLocalizations(false);
 		Assets.AutomaticallyLoadEverythingFromDirectory();
-/*
+
 		SceneManager.Add(new GameObject("test", new Test()));
+/*
 
 		SceneManager.Add(new GameObject("Inbox", new Vector2(50), 0.25f)
 			.AddComponent(new TextureRenderer("inbox"))

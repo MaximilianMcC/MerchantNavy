@@ -23,7 +23,7 @@ class Test : Component
 		// }
 
 		RotaryDial.GenerateDialTextureTemplate("HI TEST 123");
-		Assets.Textures.DownloadAsFile("HI TEST 123", "./assets/cached/dial.png");
+		Assets.RenderTextures.DownloadAsFile("HI TEST 123", "./assets/cached/dial.png");
 	}
 
 	public override void Update()
@@ -32,6 +32,12 @@ class Test : Component
 		{
 			money += 10f;
 			localization.SetDynamicString("money", money, true, 2);
+		}
+
+		if (Raylib.IsKeyPressed(KeyboardKey.D))
+		{
+			RotaryDial.GenerateDialTextureTemplate("HI TEST 123");
+			Assets.RenderTextures.DownloadAsFile("HI TEST 123", "./assets/cached/dial.png");
 		}
 	}
 
