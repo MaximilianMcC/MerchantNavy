@@ -6,7 +6,7 @@ class Program
 	public static void Main(string[] args)
 	{
 		Raylib.SetTraceLogLevel(TraceLogLevel.Warning);
-		Raylib.SetConfigFlags(ConfigFlags.ResizableWindow | ConfigFlags.AlwaysRunWindow);
+		Raylib.SetConfigFlags(ConfigFlags.ResizableWindow | ConfigFlags.AlwaysRunWindow | ConfigFlags.TopmostWindow);
 		Raylib.InitWindow(960, 540, "In the hotte sun without hatte");
 		Raylib.InitAudioDevice();
 
@@ -14,7 +14,7 @@ class Program
 		DebugManager.LoadDebugState();
 		LocalizationManager.LoadLocalizations(false);
 		Assets.AutomaticallyLoadEverythingFromDirectory();
-
+/*
 		SceneManager.Add(new GameObject("test", new Test()));
 
 		SceneManager.Add(new GameObject("Inbox", new Vector2(50), 0.25f)
@@ -34,6 +34,13 @@ class Program
 			.AddComponent(new TextureRenderer("envelope"))
 			.AddComponent(new Hitbox())
 			.AddComponent(new Envelope())
+		);
+*/
+		SceneManager.Add(new GameObject("phone", new Vector2(100))
+			.AddComponent(new Telephone())
+			.AddComponent(new RotaryDial())
+			.AddComponent(new Hitbox(new Vector2(300f)))
+			.AddComponent(new Draggable())
 		);
 
 		while (Raylib.WindowShouldClose() == false)
